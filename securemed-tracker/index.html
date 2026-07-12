@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ترياق آمن (SecureMed) - تتبع سلاسل إمداد الأدوية والتحقق منها</title>
+    <!-- Google Fonts: Cairo & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation / Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved brand-icon"></i>
+                <div class="brand-text">
+                    <h1>ترياق <span>آمن</span></h1>
+                    <small>نظام ذكي للتحقق وكشف التزييف والتلف الحراري</small>
+                </div>
+            </div>
+            <div class="system-status">
+                <span class="status-indicator online"></span>
+                <span>شبكة البلوكشين: نشطة</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="main-content">
+            
+            <!-- SECTION 1: MANUFACTURER / PHARMACY DASHBOARD -->
+            <section class="panel dashboard-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-industry"></i> لوحة تحكم المصنع والجهة الرقابية</h2>
+                    <span class="badge">لوحة التحكم السحابية</span>
+                </div>
+                
+                <!-- Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h3>الدفعات النشطة</h3>
+                            <p id="metric-active-batches">3</p>
+                        </div>
+                        <div class="metric-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    </div>
+                    <div class="metric-card warning">
+                        <div class="metric-info">
+                            <h3>التنبيهات والسحب</h3>
+                            <p id="metric-alerts">1</p>
+                        </div>
+                        <div class="metric-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    </div>
+                    <div class="metric-card success">
+                        <div class="metric-info">
+                            <h3>عمليات الفحص الموثقة</h3>
+                            <p id="metric-verified-scans">142</p>
+                        </div>
+                        <div class="metric-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                </div>
+
+                <!-- Add New Batch Form -->
+                <div class="dashboard-card">
+                    <h3><i class="fa-solid fa-plus"></i> تسجيل دفعة دواء جديدة</h3>
+                    <form id="new-batch-form" class="new-batch-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="med-name">اسم الدواء العلمي/التجاري</label>
+                                <input type="text" id="med-name" required placeholder="مثال: أنسولين جلارجين">
+                            </div>
+                            <div class="form-group">
+                                <label for="med-batch">رقم التشغيلة (Batch ID)</label>
+                                <input type="text" id="med-batch" required placeholder="مثال: INS-2026-09">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="med-temp">نطاق الحرارة المسموح (°م)</label>
+                                <input type="text" id="med-temp" required value="2.0 - 8.0" placeholder="مثال: 2.0 - 8.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="med-expiry">تاريخ انتهاء الصلاحية</label>
+                                <input type="date" id="med-expiry" required value="2027-12-31">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-square-plus"></i> تسجيل وتوليد رمز QR مشفر</button>
+                    </form>
+                </div>
+
+                <!-- Active Batches List -->
+                <div class="dashboard-card">
+                    <h3><i class="fa-solid fa-list-check"></i> قائمة التشغيلات المسجلة في الشبكة</h3>
+                    <div class="table-container">
+                        <table class="batches-table">
+                            <thead>
+                                <tr>
+                                    <th>الدواء</th>
+                                    <th>رقم التشغيلة</th>
+                                    <th>حدود الأمان</th>
+                                    <th>الحالة الأمنية</th>
+                                </tr>
+                            </thead>
+                            <tbody id="batches-table-body">
+                                <!-- Populated dynamically by app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: CONSUMER PORTAL (SMARTPHONE SIMULATOR) -->
+            <section class="panel phone-panel">
+                <div class="phone-simulator">
+                    <div class="phone-screen">
+                        <!-- Phone Notch / Status Bar -->
+                        <div class="phone-header">
+                            <span class="phone-time">15:42</span>
+                            <div class="phone-notch"></div>
+                            <div class="phone-icons">
+                                <i class="fa-solid fa-signal"></i>
+                                <i class="fa-solid fa-wifi"></i>
+                                <i class="fa-solid fa-battery-three-quarters"></i>
+                            </div>
+                        </div>
+
+                        <!-- Phone App Container -->
+                        <div class="phone-app" id="phone-app-screen">
+                            
+                            <!-- SCREEN A: SCANNER -->
+                            <div id="screen-scanner" class="app-screen active">
+                                <div class="app-nav">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <span>تطبيق ترياق آمن للمستهلك</span>
+                                    <i class="fa-solid fa-circle-info"></i>
+                                </div>
+                                <div class="scanner-container">
+                                    <p class="scan-instructions">وجّه كاميرا الهاتف نحو رمز الـ QR الموجود على علبة الدواء للتحقق من أصالته وسلامته الحرارية.</p>
+                                    
+                                    <div class="scanner-frame">
+                                        <div class="scan-line"></div>
+                                        <div class="corner top-left"></div>
+                                        <div class="corner top-right"></div>
+                                        <div class="corner bottom-left"></div>
+                                        <div class="corner bottom-right"></div>
+                                        
+                                        <!-- Simulated camera feed with QR code visual -->
+                                        <div class="scanner-feed">
+                                            <div id="simulated-qr" class="qr-placeholder">
+                                                <i class="fa-solid fa-qrcode fa-5x"></i>
+                                                <span class="qr-scan-text">جاهز للمسح الضوئي...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- QR Selector for Demo -->
+                                    <div class="qr-selector-box">
+                                        <label for="demo-qr-select">اختر علبة دواء لمحاكاة مسحها:</label>
+                                        <select id="demo-qr-select" class="form-select">
+                                            <option value="">-- اختر العبوة --</option>
+                                            <!-- Filled dynamically -->
+                                        </select>
+                                        <button id="btn-scan" class="btn btn-success btn-block" disabled><i class="fa-solid fa-qrcode"></i> ابدأ فحص العبوة</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN B: VERIFICATION REPORT -->
+                            <div id="screen-report" class="app-screen">
+                                <div class="app-nav">
+                                    <button id="btn-back-to-scanner" class="btn-back"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+                                    <span>تقرير التحقق من الدواء</span>
+                                    <span></span>
+                                </div>
+                                
+                                <div class="report-content" id="report-details">
+                                    <!-- Dynamic content generated by app.js -->
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: SIMULATOR CONTROL PANEL -->
+            <section class="panel simulator-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-sliders"></i> محاكي ظروف سلسلة الإمداد الفوري</h2>
+                    <span class="badge badge-accent">لوحة التحكم التفاعلية</span>
+                </div>
+                <p class="simulator-desc">قم بالتلاعب بحالة الشحنات والأكواد وتفعيل الحالات الشاذة لمعاينة استجابة النظام الفورية لحماية صحة المريض.</p>
+                
+                <div class="simulator-controls-grid">
+                    
+                    <!-- Scenario 1: Temperature Abuse -->
+                    <div class="simulator-card">
+                        <div class="sim-card-header">
+                            <span class="sim-num">٠١</span>
+                            <h4>خرق السلسلة التبريدية</h4>
+                        </div>
+                        <p>محاكاة تعرض الدواء الحساس للحرارة للشمس (مثال: نسيان الأنسولين خارج المبرد أثناء الشحن).</p>
+                        <div class="btn-group">
+                            <button class="btn btn-warning btn-sm btn-sim-action" data-action="heat-minor" data-target="INS-2026-09">تعريض لحرارة ١٢°م (بسيطة)</button>
+                            <button class="btn btn-danger btn-sm btn-sim-action" data-action="heat-major" data-target="INS-2026-09">تعريض لحرارة ٣٥°م (خطيرة)</button>
+                        </div>
+                    </div>
+
+                    <!-- Scenario 2: Batch Recall -->
+                    <div class="simulator-card">
+                        <div class="sim-card-header">
+                            <span class="sim-num">٠٢</span>
+                            <h4>سحب فوري للدواء (Recall)</h4>
+                        </div>
+                        <p>محاكاة قيام المصنع أو وزارة الصحة بسحب دفعة دواء كاملة لوجود خلل تصنيعي أو ملوثات.</p>
+                        <div class="btn-group">
+                            <button class="btn btn-danger btn-sm btn-sim-action" data-action="recall" data-target="AMX-2026-11">سحب دفعة الأموكسيسيلين</button>
+                            <button class="btn btn-outline btn-sm btn-sim-action" data-action="restore-recall" data-target="AMX-2026-11">إلغاء قرار السحب</button>
+                        </div>
+                    </div>
+
+                    <!-- Scenario 3: Clone Attack -->
+                    <div class="simulator-card">
+                        <div class="sim-card-header">
+                            <span class="sim-num">٠٣</span>
+                            <h4>هجوم الاستنساخ (Double Scan)</h4>
+                        </div>
+                        <p>محاكاة قيام جهة مزورة بطباعة كود أصلي على آلاف العبوات المقلدة وبيعها في أماكن مختلفة.</p>
+                        <div class="btn-group">
+                            <button class="btn btn-warning btn-sm btn-sim-action" data-action="clone-scan" data-target="ASP-2026-04">محاكاة مسح مكرر للعلبة</button>
+                            <button class="btn btn-outline btn-sm btn-sim-action" data-action="reset-scans" data-target="ASP-2026-04">إعادة تصفير سجل المسح</button>
+                        </div>
+                    </div>
+
+                    <!-- Scenario 4: Counterfeit QR Code -->
+                    <div class="simulator-card">
+                        <div class="sim-card-header">
+                            <span class="sim-num">٠٤</span>
+                            <h4>كود QR غير مسجل / مزيف</h4>
+                        </div>
+                        <p>محاكاة مسح كود عشوائي مطبوع على عبوة دواء مغشوشة ولم يتم إصداره من نظام الجهات الرسمية.</p>
+                        <div class="btn-group">
+                            <button class="btn btn-danger btn-sm btn-sim-action" data-action="scan-fake">مسح كود مزيف بالكامل</button>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notification for System Alerts -->
+    <div id="system-toast" class="toast">
+        <i id="toast-icon" class="fa-solid fa-circle-info"></i>
+        <div class="toast-content">
+            <h4 id="toast-title">إشعار النظام</h4>
+            <p id="toast-desc">تم تحديث حالة النظام بنجاح.</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
